@@ -13,7 +13,7 @@ import type {
 } from './types/exhibit';
 import { CATEGORY_META } from './types/exhibit';
 import { toPersianDigits } from './utils/driveUrl';
-
+import heroExhibitionImg from './assets/images/hero_exhibition_sadat_1797157154240.jpg';
 type FilterTab = 'all' | ExhibitCategory;
 
 export default function App() {
@@ -219,7 +219,7 @@ export default function App() {
               <div className="relative h-64 overflow-hidden rounded-2xl border border-[#E5E0D5] bg-[#F3EFE6] sm:h-80 lg:h-full lg:min-h-[360px]">
                 {!heroImgFailed ? (
                   <img
-                    src="/src/assets/images/hero_exhibition_sadat_1797157154240.jpg"
+                    src={heroExhibitionImg}
                     alt="نمایشگاه دستاوردهای دانش‌آموزان دبیرستان دوره اول دخترانه سادات"
                     referrerPolicy="no-referrer"
                     onError={() => setHeroImgFailed(true)}

@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزوه ریاضی هفتم | فصل سوم: الگوها و عبارت‌های جبری</title>
+<style>
+@font-face{font-family:BNazanin;src:local("B Nazanin"),local("BNazanin")}
+@font-face{font-family:BTitr;src:local("B Titr"),local("BTitr")}
+@font-face{font-family:BKoodak;src:local("B Koodak"),local("BKoodak")}
+:root{--blue:#075a9c;--red:#c62828;--green:#168342;--orange:#ef8b24;--ink:#202020;--paper:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:#f1f3f5;color:var(--ink);font-family:BNazanin,"B Nazanin",Tahoma,serif;font-size:19px;line-height:1.9}
+.toolbar{position:sticky;top:0;z-index:10;background:#fff;padding:10px 16px;display:flex;gap:10px;justify-content:center;box-shadow:0 2px 10px #0002}
+button{border:0;border-radius:9px;background:var(--blue);color:white;padding:9px 18px;font:16px Tahoma;cursor:pointer}
+button.secondary{background:#555}
+.book{max-width:900px;margin:20px auto}
+.page{position:relative;background:var(--paper);margin:0 auto 22px;padding:28px 34px;min-height:1080px;border:7px solid var(--orange);outline:2px solid #ffd39b;outline-offset:-13px;box-shadow:0 5px 18px #0001;page-break-after:always}
+.page:before{content:"";position:absolute;inset:13px;border:1px solid #f4bd7c;pointer-events:none}
+.page>*{position:relative}
+h1,h2,h3,.title{font-family:BTitr,"B Titr",Tahoma,sans-serif;color:var(--blue);line-height:1.7}
+h1{text-align:center;font-size:30px;margin:8px 0 4px}
+h2{font-size:24px;margin:14px 0 7px;border-bottom:2px solid #d9e8f5;padding-bottom:4px}
+h3{font-size:20px;margin:12px 0 4px}
+.subtitle{text-align:center;color:var(--blue);font-family:BTitr;font-size:21px;margin:0 0 18px}
+.lesson{color:var(--red);font-weight:bold}
+.question{color:#111;margin:9px 0}
+.answer{color:var(--green);font-family:BKoodak,"B Koodak",Tahoma,sans-serif;font-size:20px;margin:8px 0;padding:7px 12px;border-right:4px solid var(--green);background:#eef8f0;border-radius:7px}
+.tip{color:var(--red);background:#fff2ed;border-right:4px solid var(--red);padding:8px 12px;margin:12px 0;border-radius:7px}
+.example{border:1px solid #d6e5f2;border-radius:10px;padding:10px 14px;margin:12px 0;background:#f7fbff}
+.math{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Tahoma,Arial,sans-serif;font-size:.94em;white-space:normal}
+.ltr-inline{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-family:Tahoma,Arial,sans-serif;font-size:.94em}
+.mathline{direction:ltr;unicode-bidi:isolate;text-align:center;font-family:Tahoma,Arial,sans-serif;margin:8px 0;font-size:1.02em}
+table{border-collapse:collapse;width:100%;margin:12px 0;text-align:center;background:white}
+td,th{border:1px solid #9cb7cb;padding:7px 5px}
+th{background:#e7f2fa;color:var(--blue);font-family:BTitr}
+ol,ul{padding-right:26px}
+li{margin:4px 0}
+.footer{position:absolute;bottom:20px;left:34px;right:34px;border-top:1px solid #f2c58f;padding-top:5px;text-align:center;color:#777;font-size:14px}
+.blank{display:inline-block;min-width:75px;border-bottom:1px dotted #555;height:1.2em}
+@media(max-width:650px){body{font-size:17px}.book{margin:8px}.page{padding:22px 20px;min-height:0;border-width:5px;margin-bottom:12px}h1{font-size:24px}h2{font-size:21px}.footer{position:static;margin-top:35px}}
+@media print{body{background:white}.toolbar{display:none}.book{max-width:none;margin:0}.page{margin:0;width:210mm;min-height:297mm;box-shadow:none;border-width:6px;break-after:page}.page:last-child{break-after:auto}@page{size:A4;margin:0}}
+</style>
+</head>
+<body>
+<div class="toolbar">
+<button onclick="window.print()">چاپ جزوه</button>
+<button class="secondary" onclick="document.querySelectorAll('.answer').forEach(x=>x.hidden=!x.hidden)">نمایش یا پنهان‌کردن پاسخ‌ها</button>
+</div>
+<main class="book">
+
+<section class="page">
+<h1>ریاضی هفتم</h1><div class="subtitle">فصل سوم: جبر و معادله</div>
+<h2>درس اول: الگوهای عددی</h2>
+<h3>الگوهای هندسی و عددی</h3>
+<p>به مربع‌های شکل زیر نگاه کنید. می‌خواهیم محیط مربع‌ها را با کمک جدول زیر به دست بیاوریم.</p>
+<table><tr><th>شماره مربع</th><th>۱</th><th>۲</th><th>۳</th><th>...</th><th>n</th></tr>
+<tr><th>اندازه ضلع</th><td>۱</td><td>۲</td><td>۳</td><td>...</td><td>n</td></tr>
+<tr><th>محیط مربع</th><td>۴ × ۱ = ۴</td><td>۴ × ۲ = ۸</td><td>۴ × ۳ = ۱۲</td><td>...</td><td>۴ × n = ۴n</td></tr></table>
+<p class="lesson">آموزش: محیط هر مربع چهار برابر طول ضلع آن است. بنابراین اگر طول ضلع مربع n باشد، محیط آن برابر ۴n است.</p>
+<div class="mathline">P = ۴ × n = ۴n</div>
+<p>در عبارت جبری، حرفی مانند n را متغیر می‌گوییم؛ متغیر چیزی است که می‌تواند تغییر کند. در جبر برای نمایش مقدارهای نامعلوم و غیرمشخص از متغیر استفاده می‌کنیم.</p>
+<div class="tip">نکته: در عبارت ۴n، عدد ۴ در متغیر n ضرب شده است. علامت ضرب را می‌توان حذف کرد و نوشت ۴n.</div>
+<h3>مثال</h3>
+<p class="question">محیط مربع با ضلع ۱۵ سانتی‌متر چقدر است؟</p>
+<p class="answer">پاسخ: ۴ × ۱۵ = ۶۰ سانتی‌متر</p>
+<h3>مثال: تعداد دایره‌ها</h3>
+<p>در شکل‌های شماره ۱، ۲، ۳ و ۴ تعداد دایره‌ها به ترتیب از الگوی زیر پیروی می‌کند:</p>
+<table><tr><th>شماره شکل</th><td>۱</td><td>۲</td><td>۳</td><td>۴</td><td>n</td></tr><tr><th>تعداد دایره</th><td>۴</td><td>۷</td><td>۱۰</td><td>۱۳</td><td>۳n + ۱</td></tr></table>
+<p class="answer">رابطه تعداد دایره‌ها برابر ۳n + ۱ است.</p>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>ادامه درس اول: الگوهای عددی و جمله عمومی</h2>
+<p>در الگوهای عددی، با کمک یک رابطه، جمله‌های بعدی الگو را به دست می‌آوریم. ابتدا اختلاف جمله‌های متوالی را بررسی می‌کنیم.</p>
+<div class="example"><p class="question">مثال: سه جمله بعدی الگوهای زیر را بنویسید و جمله عمومی را مشخص کنید.</p>
+<p class="mathline">۵ ، ۱۰ ، ۱۵ ، ۲۰ ، ...</p>
+<p class="answer">پاسخ: ۲۵ ، ۳۰ ، ۳۵</p>
+<p class="mathline">aₙ = ۵n</p>
+<p class="mathline">۴ ، ۷ ، ۱۰ ، ۱۳ ، ...</p>
+<p class="answer">پاسخ: ۱۶ ، ۱۹ ، ۲۲</p>
+<p class="mathline">aₙ = ۳n + ۱</p></div>
+<p class="lesson">آموزش: برای پیدا کردن جمله عمومی، رابطه بین شماره مرحله الگو و مقدار آن را پیدا می‌کنیم. در الگوی اول هر بار ۵ واحد و در الگوی دوم هر بار ۳ واحد به جمله قبلی اضافه می‌شود.</p>
+<table><tr><th>مرحله الگو</th><td>۱</td><td>۲</td><td>۳</td><td>۴</td><td>n</td></tr>
+<tr><th>الگوی اول</th><td>۱ × ۵ = ۵</td><td>۲ × ۵ = ۱۰</td><td>۳ × ۵ = ۱۵</td><td>۴ × ۵ = ۲۰</td><td>۵n</td></tr>
+<tr><th>الگوی دوم</th><td>۳ × ۱ + ۱ = ۴</td><td>۳ × ۲ + ۱ = ۷</td><td>۳ × ۳ + ۱ = ۱۰</td><td>۳ × ۴ + ۱ = ۱۳</td><td>۳n + ۱</td></tr></table>
+<h3>یافتن جمله صدم</h3>
+<p class="question">جمله صدم الگوی ۵، ۱۰، ۱۵، ۲۰، ... را به دست آورید.</p>
+<p class="answer">aₙ = ۵n ، پس a₁₀₀ = ۵ × ۱۰۰ = ۵۰۰</p>
+<p class="question">جمله صدم الگوی ۴، ۷، ۱۰، ۱۳، ... را به دست آورید.</p>
+<p class="answer">aₙ = ۳n + ۱ ، پس a₁₀₀ = ۳ × ۱۰۰ + ۱ = ۳۰۱</p>
+<div class="tip">نکته: در الگوهای عددی، شماره مرحله را در رابطه جمله عمومی قرار می‌دهیم تا مقدار جمله مورد نظر به دست آید.</div>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>نمودارهای ماشین جبری</h2>
+<p>در سال‌های قبل با ماشین‌های ورودی ـ خروجی آشنا شدیم. این ماشین‌ها ورودی‌های مشخص را می‌گیرند و پس از انجام عمل مشخص، خروجی را تحویل می‌دهند.</p>
+<p class="lesson">آموزش: اگر ماشین به ورودی خود ۳ واحد اضافه کند، خروجی برابر ورودی به‌علاوه ۳ خواهد بود.</p>
+<table><tr><th>ورودی</th><td>۲</td><td>۶</td><td>۱۱</td><td>a</td></tr><tr><th>عمل ماشین</th><td>+۳</td><td>+۳</td><td>+۳</td><td>+۳</td></tr><tr><th>خروجی</th><td>۵</td><td>۹</td><td>۱۴</td><td>a + ۳</td></tr></table>
+<p class="question">اگر ورودی ماشین a باشد، خروجی چه خواهد بود؟</p>
+<p class="answer">پاسخ: a + ۳</p>
+<h3>نمودارهای جبری چندمرحله‌ای</h3>
+<p>بعضی از نمودارهای جبری بیش از یک مرحله دارند. برای نمونه، ابتدا عدد ورودی در ۵ ضرب می‌شود و سپس ۲ واحد از حاصل کم می‌شود.</p>
+<div class="mathline">a → ×۵ → ۵a → −۲ → ۵a − ۲</div>
+<p class="lesson">آموزش: عملیات را به همان ترتیبی که ماشین نشان می‌دهد انجام می‌دهیم؛ ابتدا ضرب و سپس تفریق.</p>
+<div class="example"><p class="question">اگر ورودی ۴ باشد، خروجی ماشین چند است؟</p><p class="answer">۵ × ۴ − ۲ = ۲۰ − ۲ = ۱۸</p></div>
+<h3>تمرین</h3>
+<p class="question">خروجی ماشین زیر را برای ورودی x بنویسید: ابتدا ۲ برابر و سپس ۷ واحد به آن اضافه می‌شود.</p>
+<p class="answer">۲x + ۷</p>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>محیط و مساحت شکل‌های هندسی به‌صورت عبارت جبری</h2>
+<p>در دبستان با محیط و مساحت شکل‌های مختلف هندسی آشنا شدیم. اکنون آن‌ها را به صورت عبارت جبری نمایش می‌دهیم.</p>
+<h3>دایره</h3>
+<p>محیط دایره برابر است با ۲ ضرب‌در عدد پی ضرب‌در شعاع دایره.</p>
+<div class="mathline">P = ۲ × π × r</div>
+<p>مساحت دایره برابر است با عدد پی ضرب‌در شعاع ضرب‌در شعاع.</p>
+<div class="mathline">S = π × r × r</div>
+<p class="lesson">آموزش: اگر شعاع دایره را با r نمایش دهیم، محیط و مساحت آن به صورت عبارت‌های جبری بالا نوشته می‌شوند.</p>
+<div class="tip">نکته: مساحت شکل‌های هندسی را با حرف S و محیط آن‌ها را با حرف P نمایش می‌دهیم.</div>
+<h3>مثال</h3>
+<p class="question">اگر شعاع دایره r باشد، عبارت جبری محیط و مساحت آن را بنویسید.</p>
+<p class="answer">محیط: ۲πr</p><p class="answer">مساحت: πr²</p>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>درس دوم: عبارت‌های جبری</h2>
+<h3>عبارت‌های جبری</h3>
+<p>عبارت‌های بالا همگی از یک یا چند عدد، متغیر و اعمال جبری مانند جمع، تفریق، ضرب و تقسیم تشکیل شده‌اند. به چنین عبارت‌هایی، عبارت جبری می‌گوییم.</p>
+<p class="lesson">آموزش: در عبارت‌های جبری معمولاً به جای علامت ضرب از نقطه یا کنار هم نوشتن عامل‌ها استفاده می‌کنیم. برای مثال، حاصل‌ضرب دو متغیر a و b را می‌توان به شکل‌های زیر نوشت.</p>
+<div class="mathline">a × b = a . b = a(b) = (a)b = ab</div>
+<h3>جمله جبری</h3>
+<p>به عبارت‌هایی مانند ۵x، ۲x و ۸۷ که در آن‌ها علامت جمع، تفریق و تقسیم وجود ندارد و بین متغیرها و عددها فقط علامت ضرب قرار دارد، یک جمله جبری می‌گوییم.</p>
+<p>هر جمله جبری دو قسمت دارد: قسمت عددی و قسمت حرفی (متغیر).</p>
+<div class="example"><p class="question">در جمله جبری ۵a، قسمت عددی و حرفی را مشخص کنید.</p><p class="answer">قسمت عددی: ۵</p><p class="answer">قسمت حرفی: a</p></div>
+<div class="tip">نکته: اگر در یک جمله جبری ضریب نوشته نشود، آن را برابر ۱ در نظر می‌گیریم. برای مثال ضریب x برابر ۱ است.</div>
+<h3>جمله‌های متشابه</h3>
+<p>اگر قسمت‌های حرفی دو یا چند جمله جبری کاملاً یکسان باشند، آن جمله‌ها را متشابه می‌گوییم.</p>
+<p class="answer">۳a و ۵a متشابه‌اند؛ اما ۳a و ۵b متشابه نیستند.</p>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>جمع و تفریق جمله‌های جبری</h2>
+<p>در قسمت قبل با جمله‌های جبری متشابه آشنا شدیم. اکنون جمع و تفریق آن‌ها را یاد می‌گیریم.</p>
+<p class="lesson">آموزش: برای جمع جمله‌های متشابه، قسمت‌های عددی آن‌ها را با هم جمع می‌کنیم و قسمت حرفی را بدون تغییر می‌نویسیم.</p>
+<div class="mathline">۵a + ۳a = ۸a</div>
+<p>برای تفریق جمله‌های جبری نیز همین ترتیب را انجام می‌دهیم؛ قسمت‌های عددی را از هم کم می‌کنیم و قسمت حرفی را نگه می‌داریم.</p>
+<div class="mathline">۵a − ۳a = ۲a</div>
+<h3>مثال</h3>
+<p class="question">حاصل عبارت‌های زیر را به دست آورید.</p>
+<p class="mathline">۱۴ab − ۹ab</p>
+<p class="answer">۱۴ab − ۹ab = ۵ab</p>
+<p class="mathline">۲xy + ۳x − ۵xy + ۴x</p>
+<p class="answer">ابتدا جمله‌های متشابه را کنار هم قرار می‌دهیم:</p>
+<p class="mathline">۲xy − ۵xy + ۳x + ۴x = −۳xy + ۷x</p>
+<div class="tip">نکته: فقط جمله‌های متشابه را می‌توان با هم جمع یا تفریق کرد.</div>
+<h3>تمرین</h3>
+<p class="question">عبارت‌های زیر را ساده کنید.</p>
+<p class="mathline">۷a + ۲a</p><p class="answer">۹a</p>
+<p class="mathline">۱۲mn − ۵mn</p><p class="answer">۷mn</p>
+<p class="mathline">۳x + ۲y − x + ۵y</p><p class="answer">۲x + ۷y</p>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>ضرب جمله جبری در چندجمله‌ای</h2>
+<p>برای ضرب یک جمله جبری در پرانتز، آن جمله را در تک‌تک جمله‌های داخل پرانتز ضرب می‌کنیم.</p>
+<p class="lesson">آموزش: ضریب بیرون پرانتز را در ضریب هر جمله داخل پرانتز ضرب می‌کنیم و قسمت‌های حرفی را نیز در هم ضرب می‌کنیم.</p>
+<div class="mathline">۳(۲ + a) = ۳ × ۲ + ۳ × a = ۶ + ۳a</div>
+<div class="mathline">۵(x − y) = ۵x − ۵y</div>
+<div class="mathline">x(۵ − ۲y) = ۵x − ۲xy</div>
+<div class="mathline">۷(۲a − ۳b) = ۱۴a − ۲۱b</div>
+<h3>مثال</h3>
+<p class="question">حاصل عبارت زیر را به دست آورید.</p>
+<p class="mathline">۲(۳a − ۴b) − ۵(a + ۲b)</p>
+<p class="answer">ابتدا هر جمله را در پرانتز ضرب می‌کنیم:</p>
+<div class="mathline">۶a − ۸b − ۵a − ۱۰b</div>
+<p class="answer">سپس جمله‌های متشابه را جمع و تفریق می‌کنیم:</p>
+<div class="mathline">a − ۱۸b</div>
+<div class="tip">نکته: هنگام ضرب عدد منفی در پرانتز، علامت همه جمله‌های داخل پرانتز مطابق قواعد ضرب تغییر می‌کند.</div>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>مسئله‌های عبارت‌های جبری</h2>
+<p>برای حل مسئله‌های مربوط به عبارت‌های جبری، ابتدا متن مسئله را به زبان ریاضی ترجمه می‌کنیم و سپس با کمک قوانین ریاضی آن را حل می‌کنیم.</p>
+<h3>مثال: هزینه کرایه تاکسی</h3>
+<p>هزینه ورودی تاکسی ۲۰۰۰ تومان و هزینه هر ساعت استفاده از تاکسی ۵۰۰۰ تومان است.</p>
+<p class="question">الف) هزینه استفاده از تاکسی را به صورت یک عبارت جبری برای n ساعت نمایش دهید.</p>
+<p class="answer">هزینه متغیر بر اساس ساعت استفاده برابر ۵۰۰۰n است. هزینه ورودی نیز ۲۰۰۰ تومان است؛ پس کل هزینه برابر است با:</p>
+<div class="mathline">۵۰۰۰n + ۲۰۰۰</div>
+<p class="question">ب) هزینه ۴ ساعت استفاده از تاکسی چقدر است؟</p>
+<p class="answer">۵۰۰۰ × ۴ + ۲۰۰۰ = ۲۰۰۰۰ + ۲۰۰۰ = ۲۲۰۰۰ تومان</p>
+<div class="tip">آموزش: ابتدا مشخص می‌کنیم کدام مقدار ثابت و کدام مقدار متغیر است. هزینه ورودی ثابت است و هزینه ساعت‌های استفاده به تعداد ساعت وابسته است.</div>
+<h3>تمرین</h3>
+<p class="question">اگر هزینه ثابت یک خدمت ۳۰۰۰ تومان و هزینه هر واحد استفاده ۲۰۰۰ تومان باشد، هزینه n واحد استفاده را بنویسید.</p>
+<p class="answer">۲۰۰۰n + ۳۰۰۰</p>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>ضرب جمله جبری در چندجمله‌ای و مساحت مستطیل</h2>
+<p>مساحت مستطیل از حاصل‌ضرب طول در عرض به دست می‌آید. اگر طول مستطیل a و عرض آن ۳ باشد:</p>
+<div class="mathline">مساحت = ۳ × a = ۳a</div>
+<p>اگر مستطیلی با طول a و عرض ۸ داشته باشیم:</p>
+<div class="mathline">مساحت = ۸ × a = ۸a</div>
+<p class="lesson">آموزش: اگر دو مستطیل کنار هم قرار بگیرند، مساحت کل برابر مجموع مساحت دو مستطیل است.</p>
+<div class="mathline">۳a + ۸a = ۱۱a</div>
+<p>همچنین می‌توانیم طول کل را ابتدا به دست آوریم و سپس در عرض ضرب کنیم:</p>
+<div class="mathline">(۳ + ۸) × a = ۱۱a</div>
+<h3>مثال</h3>
+<p class="question">مساحت مستطیلی با عرض a و طول ۱۱ را به صورت عبارت جبری بنویسید.</p>
+<p class="answer">مساحت = ۱۱a</p>
+<div class="tip">نکته: دو روش جمع مساحت قسمت‌ها و محاسبه مساحت شکل کامل، نتیجه یکسانی دارند.</div>
+<div class="footer">ریاضی هفتم ـ فصل سوم</div>
+</section>
+
+<section class="page">
+<h2>جمع‌بندی فصل و تمرین‌های پایانی</h2>
+<h3>مرور نکته‌های مهم</h3>
+<ul>
+<li>محیط مربع برابر ۴ برابر طول ضلع آن است.</li>
+<li>جمله عمومی الگوی ۵، ۱۰، ۱۵، ... برابر ۵n است.</li>
+<li>جمله عمومی الگوی ۴، ۷، ۱۰، ... برابر ۳n + ۱ است.</li>
+<li>در ماشین جبری، عملیات را به ترتیب انجام می‌دهیم.</li>
+<li>محیط دایره برابر ۲πr و مساحت آن برابر πr² است.</li>
+<li>جمله‌های جبری با قسمت حرفی یکسان، متشابه هستند.</li>
+<li>برای جمع و تفریق جمله‌های جبری، ابتدا جمله‌های متشابه را مشخص می‌کنیم.</li>
+<li>برای ضرب در پرانتز، عامل بیرون پرانتز را در تک‌تک جمله‌های داخل آن ضرب می‌کنیم.</li>
+</ul>
+<h3>آزمون کوتاه</h3>
+<p class="question">۱. جمله عمومی الگوی ۶، ۱۲، ۱۸، ۲۴، ... را بنویسید.</p>
+<p class="answer">۶n</p>
+<p class="question">۲. سه جمله بعدی الگوی ۲، ۵، ۸، ۱۱، ... را بنویسید.</p>
+<p class="answer">۱۴، ۱۷، ۲۰</p>
+<p class="question">۳. عبارت ۷a + ۴a را ساده کنید.</p>
+<p class="answer">۱۱a</p>
+<p class="question">۴. عبارت ۳(x + ۵) را باز کنید.</p>
+<p class="answer">۳x + ۱۵</p>
+<p class="question">۵. اگر شعاع دایره r باشد، مساحت آن چیست؟</p>
+<p class="answer">πr²</p>
+<div class="footer">پایان جزوه ـ موفق باشید</div>
+</section>
+
+</main>
+<script>
+// یکسان‌سازی رقم‌ها و جداسازی حروف/فرمول‌های لاتین از متن راست‌به‌چپ
+const faDigits = s => s.replace(/[0-9]/g, d => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]);
+const walker = document.createTreeWalker(document.querySelector(".book"), NodeFilter.SHOW_TEXT);
+const nodes = [];
+while (walker.nextNode()) nodes.push(walker.currentNode);
+const latinMath = /[A-Za-zπ](?:[A-Za-zπ₀-₉⁰-⁹²³]*)(?:\\s*[=+−×÷*/().-]\\s*[A-Za-z0-9۰-۹π₀-₉⁰-⁹²³]+)*/g;
+nodes.forEach(node => {
+  if (!node.parentElement || node.parentElement.closest(".mathline,.ltr-inline")) {
+    node.textContent = faDigits(node.textContent);
+    return;
+  }
+  const value = faDigits(node.textContent);
+  const fragment = document.createDocumentFragment();
+  let last = 0, match;
+  latinMath.lastIndex = 0;
+  while ((match = latinMath.exec(value)) !== null) {
+    if (match.index > last) fragment.append(document.createTextNode(value.slice(last, match.index)));
+    const span = document.createElement("span");
+    span.className = "ltr-inline";
+    span.dir = "ltr";
+    span.textContent = match[0];
+    fragment.append(span);
+    last = latinMath.lastIndex;
+  }
+  if (last < value.length) fragment.append(document.createTextNode(value.slice(last)));
+  if (last || value !== node.textContent) node.parentNode.replaceChild(fragment, node);
+});
+</script>
+</body>
+</html>

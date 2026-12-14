@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزوه پیشرفته ریاضی هفتم | فصل دوم: عددهای صحیح</title>
+<style>
+  @page { size: A4; margin: 17mm; }
+  :root {
+    --pink: #d63384;
+    --blue: #1769aa;
+    --green: #18834b;
+    --purple: #7e57c2;
+    --black: #202124;
+    --pale-pink: #fff0f6;
+    --pale-blue: #eef7ff;
+    --pale-green: #effaf2;
+    --pale-purple: #f7f1ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 18px;
+    background: #f4f1f8;
+    color: var(--black);
+    font-family: "B Nazanin", "BNazanin", Tahoma, serif;
+    font-size: 20px;
+    line-height: 1.9;
+  }
+  .page {
+    max-width: 900px;
+    margin: 0 auto 22px;
+    padding: 28px 34px;
+    background: #fff;
+    border: 4px double var(--purple);
+    outline: 1px solid #c9b5ef;
+    outline-offset: -10px;
+    box-shadow: 0 4px 18px #35214a18;
+    page-break-after: always;
+  }
+  h1, h2, h3, .title-font {
+    font-family: "B Titr", "BTitr", Tahoma, sans-serif;
+    color: var(--pink);
+    line-height: 1.7;
+  }
+  h1 { text-align: center; font-size: 34px; margin: 8px 0; }
+  h2 {
+    font-size: 27px;
+    border-bottom: 2px solid #f1b4d2;
+    padding-bottom: 5px;
+    margin-top: 10px;
+  }
+  h3 { font-size: 23px; margin-bottom: 4px; }
+  .subtitle { text-align: center; color: #6d4771; font-size: 22px; }
+  .tag {
+    display: inline-block;
+    background: var(--pale-pink);
+    color: var(--pink);
+    border: 1px solid #f3b2d1;
+    border-radius: 12px;
+    padding: 2px 12px;
+    font-family: "B Titr", "BTitr", Tahoma, sans-serif;
+    font-size: 16px;
+  }
+  .lesson {
+    color: var(--black);
+    background: #fafafa;
+    border-right: 5px solid #777;
+    padding: 10px 15px;
+    margin: 12px 0;
+  }
+  .question {
+    color: var(--blue);
+    background: var(--pale-blue);
+    border-right: 5px solid var(--blue);
+    padding: 10px 15px;
+    margin: 12px 0;
+  }
+  .answer {
+    color: var(--green);
+    background: var(--pale-green);
+    border-right: 5px solid var(--green);
+    padding: 10px 15px;
+    margin: 10px 0 16px;
+    font-family: "B Koodak", "BKoodak", Tahoma, sans-serif;
+    font-size: 21px;
+  }
+  .challenge {
+    background: var(--pale-purple);
+    border: 1px dashed var(--purple);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 14px 0;
+  }
+  .math {
+    direction: ltr;
+    unicode-bidi: isolate;
+    display: inline-block;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.04em;
+    color: inherit;
+    white-space: nowrap;
+  }
+  .math-block {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: center;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 1.1em;
+    margin: 8px 0;
+  }
+  .note { color: #555; font-size: 18px; }
+  .rule {
+    height: 1px;
+    background: #e5d8f7;
+    margin: 18px 0;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  th, td { border: 1px solid #d8c8ee; padding: 7px 10px; text-align: center; }
+  th { color: var(--pink); background: #fff2f8; font-family: "B Titr", "BTitr", Tahoma, sans-serif; }
+  .footer { text-align: center; color: #846d9d; font-size: 15px; margin-top: 24px; }
+  .no-break { page-break-inside: avoid; }
+  @media print {
+    body { background: white; padding: 0; font-size: 18px; }
+    .page { max-width: none; margin: 0; padding: 20px 25px; box-shadow: none; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page">
+  <div style="text-align:center"><span class="tag">ویژه دانش‌آموزان کنجکاو و پرتلاش</span></div>
+  <h1>جزوه پیشرفته ریاضی هفتم</h1>
+  <div class="subtitle">فصل دوم: عددهای صحیح</div>
+  <div class="subtitle">سه پله بالاتر از سطح کتاب درسی</div>
+  <div class="rule"></div>
+  <h2>نقشه راه فصل</h2>
+  <div class="lesson">
+    در این جزوه ابتدا مفهوم عددهای صحیح و نمایش آن‌ها روی محور را مرور می‌کنیم؛ سپس جمع و تفریق و الگوهای علامت را دقیق‌تر بررسی می‌کنیم. در پایان، مسئله‌های چندمرحله‌ای و چالش‌های استدلالی را حل خواهیم کرد.
+  </div>
+  <h3>سه پله یادگیری</h3>
+  <table>
+    <tr><th>پله</th><th>هدف</th><th>نوع تمرین</th></tr>
+    <tr><td>پله اول</td><td>تسلط مفهومی</td><td>مقایسه، محور، قرینه و قدرمطلق</td></tr>
+    <tr><td>پله دوم</td><td>ترکیب مهارت‌ها</td><td>عبارت‌های چندمرحله‌ای و پرانتز</td></tr>
+    <tr><td>پله سوم</td><td>استدلال پیشرفته</td><td>الگوها، مسئله‌های معکوس و چالش‌ها</td></tr>
+  </table>
+  <h2>یادآوری کوتاه</h2>
+  <div class="lesson">
+    عددهای صحیح شامل عددهای مثبت، عدد صفر و عددهای منفی‌اند. صفر نه مثبت است و نه منفی. روی محور اعداد، هرچه به سمت راست برویم عدد بزرگ‌تر می‌شود و هرچه به سمت چپ برویم عدد کوچک‌تر می‌شود.
+  </div>
+  <div class="math-block">… , −۳ , −۲ , −۱ , ۰ , ۱ , ۲ , ۳ , …</div>
+  <div class="lesson">
+    <b>قدر مطلق</b> یک عدد، فاصله آن عدد تا صفر روی محور است؛ بنابراین همیشه نامنفی است. برای نمونه، قدرمطلق ۵ و قدرمطلق منفی ۵ هر دو برابر ۵ هستند.
+  </div>
+  <div class="math-block">|−۵| = ۵ &nbsp;&nbsp;&nbsp; |۵| = ۵</div>
+  <div class="footer">ریاضی هفتم ـ فصل دوم ـ جزوه تمرینی</div>
+</section>
+
+<section class="page">
+  <h2>پله اول: پایه را محکم کن</h2>
+  <h3>۱. مقایسه و فاصله روی محور</h3>
+  <div class="lesson">
+    برای مقایسه دو عدد صحیح، جایگاه آن‌ها را روی محور در نظر بگیر. عددی که سمت راست دیگری قرار دارد، بزرگ‌تر است. فاصله دو عدد صحیح برابر قدرمطلق تفاضل آن‌هاست.
+  </div>
+  <div class="question"><b>سؤال ۱.</b> عددهای زیر را از کوچک به بزرگ مرتب کن:
+    <div class="math-block">−۸ , ۴ , ۰ , −۲ , ۷ , −۵</div>
+  </div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">−۸ &lt; −۵ &lt; −۲ &lt; ۰ &lt; ۴ &lt; ۷</div>
+  </div>
+  <div class="question"><b>سؤال ۲.</b> فاصله عددهای منفی ۹ و ۴ روی محور چند واحد است؟</div>
+  <div class="answer"><b>پاسخ:</b> فاصله برابر است با قدرمطلق تفاضل دو عدد:
+    <div class="math-block">|−۹ − ۴| = |−۱۳| = ۱۳</div>
+  </div>
+  <h3>۲. قرینه و قدرمطلق</h3>
+  <div class="lesson">
+    قرینه هر عدد صحیح، عددی است که با آن جمع شود حاصل صفر شود. دو عدد قرینه، فاصله یکسانی از صفر دارند اما در دو سوی محور قرار می‌گیرند. دقت کن که قرینه صفر، خود صفر است.
+  </div>
+  <div class="question"><b>سؤال ۳.</b> اگر عددی منفی باشد و قدرمطلق آن ۱۲ باشد، قرینه آن چیست؟ اگر عددی قدرمطلق صفر داشته باشد، چه عددی است؟</div>
+  <div class="answer"><b>پاسخ:</b> عدد نخست منفی ۱۲ است و قرینه آن ۱۲ است. عددی با قدرمطلق صفر، فقط صفر است.</div>
+  <div class="question"><b>سؤال ۴.</b> مقدار عبارت زیر را به دست آور:
+    <div class="math-block">|−۷| + |۳ − ۸| − |−۲|</div>
+  </div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">۷ + ۵ − ۲ = ۱۰</div>
+  </div>
+  <div class="challenge"><b class="title-font">چالش پله اول</b>
+    سه عدد صحیح متفاوت پیدا کن که مجموعشان صفر باشد و یکی از آن‌ها ۸ باشد.
+    <div class="answer"><b>یک پاسخ ممکن:</b>
+      <div class="math-block">۸ + (−۳) + (−۵) = ۰</div>
+    </div>
+  </div>
+  <div class="footer">پله اول: مفهوم، مقایسه و قدرمطلق</div>
+</section>
+
+<section class="page">
+  <h2>پله دوم: محاسبه‌های چندمرحله‌ای</h2>
+  <h3>۱. جمع عددهای صحیح</h3>
+  <div class="lesson">
+    اگر دو عدد هم‌علامت باشند، قدرمطلق‌هایشان را جمع می‌کنیم و علامت مشترک را نگه می‌داریم. اگر علامت‌ها متفاوت باشند، قدرمطلق کوچک‌تر را از قدرمطلق بزرگ‌تر کم می‌کنیم و علامت عددی را می‌گذاریم که قدرمطلق بزرگ‌تری دارد.
+  </div>
+  <div class="question"><b>سؤال ۵.</b> حاصل عبارت زیر را حساب کن:
+    <div class="math-block">(−۱۸) + ۲۷ + (−۱۴) + ۹</div>
+  </div>
+  <div class="answer"><b>پاسخ:</b> عددهای مثبت را با هم و عددهای منفی را با هم جمع می‌کنیم:
+    <div class="math-block">(۲۷ + ۹) + (−۱۸ − ۱۴) = ۳۶ − ۳۲ = ۴</div>
+  </div>
+  <h3>۲. تفریق را به جمع تبدیل کن</h3>
+  <div class="lesson">
+    تفریق یک عدد با جمع قرینه آن برابر است. به همین دلیل، در عبارت‌های طولانی بهتر است هر تفریق را به جمع تبدیل کنیم و سپس گروه‌بندی انجام دهیم.
+  </div>
+  <div class="question"><b>سؤال ۶.</b> عبارت زیر را ساده کن:
+    <div class="math-block">−۱۲ − (−۷) − ۹ − (−۴)</div>
+  </div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">−۱۲ + ۷ − ۹ + ۴ = (−۱۲ − ۹) + (۷ + ۴) = −۲۱ + ۱۱ = −۱۰</div>
+  </div>
+  <h3>۳. پیدا کردن عدد مجهول</h3>
+  <div class="question"><b>سؤال ۷.</b> عدد صحیح x را پیدا کن:
+    <div class="math-block">x + (−۱۷) = ۶</div>
+  </div>
+  <div class="answer"><b>پاسخ:</b> برای تنها ماندن x، عدد منفی ۱۷ را با قرینه‌اش خنثی می‌کنیم:
+    <div class="math-block">x = ۶ + ۱۷ = ۲۳</div>
+  </div>
+  <div class="question"><b>سؤال ۸.</b> اگر
+    <span class="math">a − b = −۶</span>
+    و
+    <span class="math">b = ۴</span>
+    باشد، مقدار a را پیدا کن.
+  </div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">a − ۴ = −۶ ⟹ a = −۲</div>
+  </div>
+  <div class="challenge"><b class="title-font">چالش پله دوم</b>
+    بدون محاسبه تک‌تک جمله‌ها، حاصل را به دست آور:
+    <div class="math-block">−۱ + ۲ − ۳ + ۴ − ۵ + ۶ − ۷ + ۸</div>
+    <div class="answer"><b>پاسخ:</b> جمله‌ها را دوتادوتا گروه‌بندی می‌کنیم:
+      <div class="math-block">(−۱ + ۲) + (−۳ + ۴) + (−۵ + ۶) + (−۷ + ۸) = ۱ + ۱ + ۱ + ۱ = ۴</div>
+    </div>
+  </div>
+  <div class="footer">پله دوم: محاسبه ترکیبی و حل مجهول</div>
+</section>
+
+<section class="page">
+  <h2>پله سوم: استدلال و مسئله‌های چالشی</h2>
+  <h3>۱. مسئله دما</h3>
+  <div class="question"><b>سؤال ۹.</b> دمای شهری در نیمه‌شب منفی ۶ درجه است. تا صبح ۹ درجه افزایش و عصر ۱۳ درجه کاهش می‌یابد. دمای عصر چند درجه است؟</div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">−۶ + ۹ − ۱۳ = ۳ − ۱۳ = −۱۰</div>
+    دمای عصر منفی ۱۰ درجه است.
+  </div>
+  <h3>۲. مسئله آسانسور</h3>
+  <div class="question"><b>سؤال ۱۰.</b> آسانسور از طبقه ۲ حرکت می‌کند، ۷ طبقه پایین می‌رود، سپس ۴ طبقه بالا می‌رود و در پایان ۳ طبقه پایین می‌آید. اگر همکف را صفر بگیریم، در کدام طبقه می‌ایستد؟</div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">۲ − ۷ + ۴ − ۳ = −۴</div>
+    آسانسور در طبقه منفی ۴ می‌ایستد.
+  </div>
+  <h3>۳. مسئله معکوس</h3>
+  <div class="question"><b>سؤال ۱۱.</b> حاصل جمع سه عدد صحیح پیاپی برابر منفی ۲۱ است. آن سه عدد را پیدا کن.</div>
+  <div class="answer"><b>پاسخ:</b> عدد میانی را n می‌گیریم؛ دو عدد دیگر n−۱ و n+۱ هستند. پس:
+    <div class="math-block">(n − ۱) + n + (n + ۱) = −۲۱</div>
+    <div class="math-block">۳n = −۲۱ ⟹ n = −۷</div>
+    سه عدد برابرند با منفی ۸، منفی ۷ و منفی ۶.
+  </div>
+  <h3>۴. درست یا نادرست؟ با دلیل</h3>
+  <div class="question"><b>سؤال ۱۲.</b> مشخص کن هر جمله درست است یا نادرست و برای آن دلیل بیاور:
+    <ol>
+      <li>اگر a منفی باشد، قرینه a نیز منفی است.</li>
+      <li>قدر مطلق هر عدد صحیح از خود آن عدد بزرگ‌تر یا با آن برابر است.</li>
+      <li>مجموع یک عدد و قرینه‌اش صفر است.</li>
+    </ol>
+  </div>
+  <div class="answer"><b>پاسخ:</b>
+    <ol>
+      <li>نادرست؛ قرینه یک عدد منفی، مثبت است.</li>
+      <li>درست؛ برای عددهای منفی قدرمطلق بزرگ‌تر از خود عدد است و برای صفر و عددهای مثبت با آن برابر است.</li>
+      <li>درست؛ این ویژگی تعریف قرینه است.</li>
+    </ol>
+  </div>
+  <div class="footer">پله سوم: کاربرد، الگو و استدلال</div>
+</section>
+
+<section class="page">
+  <h2>آزمون جمع‌بندی پیشرفته</h2>
+  <div class="lesson">ابتدا همه پرسش‌ها را بدون نگاه کردن به پاسخ‌ها حل کن. سپس پاسخ خود را بررسی کن و اگر اشتباه داشتی، دلیل اشتباه را در یک جمله بنویس.</div>
+  <div class="question"><b>سؤال ۱۳.</b> حاصل عبارت زیر را به دست آور:
+    <div class="math-block">−۲۴ − (−۱۵) + (−۸) − ۶</div>
+  </div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">−۲۴ + ۱۵ − ۸ − ۶ = −۹ − ۱۴ = −۲۳</div>
+  </div>
+  <div class="question"><b>سؤال ۱۴.</b> دو عدد صحیح متفاوت پیدا کن که مجموعشان ۵ و حاصل‌ضربشان منفی ۲۴ باشد.</div>
+  <div class="answer"><b>پاسخ:</b> ۸ و منفی ۳؛ زیرا
+    <div class="math-block">۸ + (−۳) = ۵</div>
+    <div class="math-block">۸ × (−۳) = −۲۴</div>
+  </div>
+  <div class="question"><b>سؤال ۱۵.</b> اگر
+    <span class="math">|x| = ۷</span>
+    باشد، همه مقدارهای صحیح ممکن برای x را بنویس.
+  </div>
+  <div class="answer"><b>پاسخ:</b>
+    <div class="math-block">x = ۷ یا x = −۷</div>
+  </div>
+  <div class="question"><b>سؤال ۱۶.</b> یک عدد صحیح را با قرینه‌اش جمع می‌کنیم و سپس ۱۲ واحد از حاصل کم می‌کنیم. نتیجه چیست؟ توضیح بده.</div>
+  <div class="answer"><b>پاسخ:</b> جمع هر عدد صحیح با قرینه‌اش صفر است؛ بنابراین
+    <div class="math-block">۰ − ۱۲ = −۱۲</div>
+  </div>
+  <div class="question"><b>سؤال ۱۷.</b> مجموع پنج عدد صحیح پیاپی برابر صفر است. آن پنج عدد را پیدا کن.</div>
+  <div class="answer"><b>پاسخ:</b> عددها باید به صورت متقارن حول صفر باشند:
+    <div class="math-block">−۲ , −۱ , ۰ , ۱ , ۲</div>
+    مجموع آن‌ها صفر است.
+  </div>
+  <div class="question"><b>سؤال ۱۸.</b> حاصل عبارت زیر را با گروه‌بندی هوشمندانه پیدا کن:
+    <div class="math-block">۳۷ + (−۱۹) + (−۳۷) + ۲۹ + (−۱۰)</div>
+  </div>
+  <div class="answer"><b>پاسخ:</b> ۳۷ و منفی ۳۷ همدیگر را خنثی می‌کنند:
+    <div class="math-block">−۱۹ + ۲۹ − ۱۰ = ۰</div>
+  </div>
+  <h2>چک‌لیست تسلط</h2>
+  <div class="lesson">
+    □ می‌توانم عددهای صحیح را مقایسه کنم.<br>
+    □ قرینه و قدرمطلق را از هم تشخیص می‌دهم.<br>
+    □ تفریق را به جمع قرینه تبدیل می‌کنم.<br>
+    □ عبارت‌های چندمرحله‌ای را گروه‌بندی می‌کنم.<br>
+    □ برای پاسخ خود دلیل روشن می‌نویسم.
+  </div>
+  <div class="footer">پایان جزوه ـ با تمرین منظم، استدلالت را قوی‌تر کن.</div>
+</section>
+
+</body>
+</html>

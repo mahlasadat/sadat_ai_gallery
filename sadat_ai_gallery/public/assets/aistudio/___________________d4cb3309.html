@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزوه پیشرفته ریاضی هفتم | فصل دوم: عددهای صحیح</title>
+<style>
+  @font-face {
+    font-family: "B Nazanin";
+    src: local("B Nazanin"), local("BNazanin");
+  }
+  @font-face {
+    font-family: "B Titr";
+    src: local("B Titr"), local("BTitr");
+  }
+  :root {
+    --pink: #d63384;
+    --pink-light: #fff0f7;
+    --green: #16803c;
+    --green-light: #eefaf0;
+    --ink: #171717;
+    --muted: #666;
+    --line: #f0c8dc;
+    --paper: #ffffff;
+    --bg: #fff8fb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "B Nazanin", "Nazanin", Tahoma, serif;
+    font-size: 19px;
+    line-height: 1.95;
+  }
+  .page {
+    max-width: 1000px;
+    margin: 28px auto;
+    padding: 28px clamp(16px, 4vw, 48px);
+    background: var(--paper);
+    border: 1px solid #f4d6e4;
+    border-radius: 22px;
+    box-shadow: 0 8px 30px rgba(160, 50, 100, .08);
+  }
+  h1, h2, h3, h4 {
+    font-family: "B Titr", "Titr", Tahoma, sans-serif;
+    color: var(--pink);
+    line-height: 1.8;
+  }
+  h1 { font-size: clamp(27px, 4vw, 38px); text-align: center; margin: 0; }
+  h2 { font-size: 25px; border-bottom: 2px solid var(--line); padding-bottom: 6px; margin-top: 34px; }
+  h3 { font-size: 21px; margin-top: 24px; }
+  h4 { font-size: 19px; margin-bottom: 5px; }
+  p { margin: 8px 0 14px; }
+  .subtitle { text-align: center; color: #555; font-size: 21px; margin-top: 4px; }
+  .hero {
+    padding: 26px 20px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff0f7, #fff9fc);
+    border: 1px solid var(--line);
+  }
+  .meta { text-align: center; color: #555; font-size: 17px; }
+  .toc {
+    background: #fffafd;
+    border: 1px dashed #e8a8c9;
+    border-radius: 14px;
+    padding: 16px 24px;
+    margin: 24px 0;
+  }
+  .toc a { color: var(--pink); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  .note {
+    background: var(--green-light);
+    border-right: 5px solid var(--green);
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin: 15px 0;
+    color: var(--green);
+  }
+  .example, .exercise, .solution, .definition {
+    border: 1px solid #f0d8e4;
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .example { background: #fffafd; }
+  .exercise { background: #fff; }
+  .solution { background: #f9fff9; border-color: #bfe4c7; }
+  .definition { background: #fbfaff; border-color: #ded5f7; }
+  .label {
+    display: inline-block;
+    color: var(--pink);
+    font-family: "B Titr", Tahoma, sans-serif;
+    font-size: 17px;
+    margin-bottom: 4px;
+  }
+  .math {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    display: inline-block;
+    font-family: "Times New Roman", serif;
+    font-size: 1.06em;
+    font-weight: bold;
+    padding: 0 3px;
+  }
+  .mathline {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+    text-align: center;
+    font-family: "Times New Roman", serif;
+    font-size: 1.12em;
+    font-weight: bold;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+  }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; }
+  th, td { border: 1px solid #efcfe0; padding: 8px 10px; text-align: center; }
+  th { color: var(--pink); background: #fff0f7; font-family: "B Titr", Tahoma, sans-serif; }
+  ul, ol { padding-right: 26px; }
+  li { margin: 4px 0; }
+  .badge { display: inline-block; background: var(--pink-light); color: var(--pink); border-radius: 999px; padding: 2px 12px; font-size: 16px; }
+  .small { color: var(--muted); font-size: 16px; }
+  .answer { color: var(--green); font-weight: bold; }
+  details { margin: 12px 0; border: 1px solid #d9eadc; border-radius: 10px; padding: 10px 14px; background: #fbfffb; }
+  summary { cursor: pointer; color: var(--green); font-weight: bold; }
+  .footer { border-top: 1px solid var(--line); margin-top: 35px; padding-top: 14px; text-align: center; color: #666; font-size: 16px; }
+  .print-btn {
+    display: block; margin: 18px auto 0; padding: 10px 22px; border: 0;
+    border-radius: 10px; background: var(--pink); color: white; font: inherit; cursor: pointer;
+  }
+  @media (max-width: 600px) {
+    body { font-size: 17px; }
+    .page { margin: 0; border-radius: 0; padding: 20px 14px; }
+    h2 { font-size: 22px; }
+    th, td { padding: 6px 4px; }
+  }
+  @media print {
+    body { background: white; font-size: 16px; }
+    .page { max-width: none; margin: 0; padding: 0; border: 0; box-shadow: none; }
+    .print-btn, .toc { display: none; }
+    h2, h3 { break-after: avoid; }
+    .example, .exercise, .solution, .definition, .note { break-inside: avoid; }
+    a { color: inherit; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <header class="hero">
+    <h1>جزوه جامع و پیشرفته ریاضی هفتم</h1>
+    <div class="subtitle">فصل دوم: عددهای صحیح</div>
+    <p class="meta">آموزش مفهومی • نکته‌های کلیدی • مثال‌های سطح بالا • تمرین و پاسخ تشریحی</p>
+    <button class="print-btn" onclick="window.print()">چاپ جزوه / ذخیره به صورت PDF</button>
+  </header>
+
+  <nav class="toc">
+    <strong>فهرست مطالب</strong>
+    <ol>
+      <li><a href="#concepts">مفهوم عددهای صحیح و محور</a></li>
+      <li><a href="#compare">مقایسه و قدرمطلق</a></li>
+      <li><a href="#add">جمع و تفریق عددهای صحیح</a></li>
+      <li><a href="#multiply">ضرب و تقسیم عددهای صحیح</a></li>
+      <li><a href="#advanced">مسئله‌های ترکیبی و دام‌های رایج</a></li>
+      <li><a href="#practice">آزمون سطح خیلی پیشرفته</a></li>
+      <li><a href="#answers">پاسخ‌نامه تشریحی</a></li>
+    </ol>
+  </nav>
+
+  <section id="concepts">
+    <h2>۱. مفهوم عددهای صحیح و محور اعداد</h2>
+    <p>عددهای صحیح شامل عددهای مثبت، عدد صفر و قرینه‌های منفی آن‌ها هستند. مجموعهٔ عددهای صحیح را با نماد <span class="math">ℤ</span> نشان می‌دهیم.</p>
+    <div class="mathline">ℤ = { …, −3, −2, −1, 0, 1, 2, 3, … }</div>
+    <div class="definition">
+      <span class="label">تعریف‌های ضروری</span>
+      <ul>
+        <li><b>عدد مثبت:</b> عددی بزرگ‌تر از صفر، مانند <span class="math">+5</span>.</li>
+        <li><b>عدد منفی:</b> عددی کوچک‌تر از صفر، مانند <span class="math">−5</span>.</li>
+        <li><b>قرینه:</b> دو عددی که فاصلهٔ یکسانی از صفر دارند و در دو سوی صفر قرار گرفته‌اند؛ مانند <span class="math">+7</span> و <span class="math">−7</span>.</li>
+        <li><b>صفر:</b> نه مثبت است و نه منفی؛ قرینهٔ صفر نیز خود صفر است.</li>
+      </ul>
+    </div>
+    <div class="note"><b>نکتهٔ مهم:</b> هرچه روی محور اعداد به سمت راست برویم، مقدار عدد بیشتر می‌شود؛ حتی اگر هر دو عدد منفی باشند.</div>
+    <div class="example">
+      <span class="label">مثال پیشرفته ۱</span>
+      <p>دمای شهری صبح <span class="math">−6°C</span> و دمای شهر دیگری <span class="math">−2°C</span> است. کدام شهر گرم‌تر است و اختلاف دما چند درجه است؟</p>
+      <p><b>حل:</b> چون <span class="math">−2 &gt; −6</span>، شهر دوم گرم‌تر است. اختلاف دما برابر است با:</p>
+      <div class="mathline">−2 − (−6) = −2 + 6 = 4</div>
+      <p class="answer">پاسخ: شهر دوم، با اختلاف ۴ درجه.</p>
+    </div>
+  </section>
+
+  <section id="compare">
+    <h2>۲. مقایسهٔ عددهای صحیح و قدرمطلق</h2>
+    <p>برای مقایسهٔ دو عدد صحیح، جایگاه آن‌ها روی محور را در نظر می‌گیریم. عددی که راست‌تر باشد، بزرگ‌تر است.</p>
+    <div class="example">
+      <span class="label">مثال ۲</span>
+      <p>عددهای <span class="math">−9</span>، <span class="math">−3</span>، <span class="math">0</span> و <span class="math">+4</span> را از کوچک به بزرگ مرتب کنید.</p>
+      <div class="mathline">−9 &lt; −3 &lt; 0 &lt; +4</div>
+    </div>
+    <h3>قدر مطلق</h3>
+    <p>قدر مطلق یک عدد، فاصلهٔ آن عدد تا صفر روی محور است؛ بنابراین همیشه نامنفی است. نماد آن دو خط عمودی است.</p>
+    <div class="mathline">|−8| = 8      |+8| = 8      |0| = 0</div>
+    <div class="note"><b>دام رایج:</b> قدر مطلق، علامت عدد را به‌تنهایی حفظ نمی‌کند. برای نمونه، <span class="math">|−12| = 12</span>، نه <span class="math">−12</span>.</div>
+    <div class="example">
+      <span class="label">مثال پیشرفته ۳</span>
+      <p>اگر <span class="math">a = −7</span> و <span class="math">b = 3</span> باشد، مقدار <span class="math">|a| − |b|</span> و <span class="math">|a − b|</span> را به دست آورید.</p>
+      <div class="mathline">|a| − |b| = 7 − 3 = 4</div>
+      <div class="mathline">|a − b| = |−7 − 3| = |−10| = 10</div>
+      <p class="answer">نتیجه: این دو عبارت لزوماً برابر نیستند.</p>
+    </div>
+  </section>
+
+  <section id="add">
+    <h2>۳. جمع و تفریق عددهای صحیح</h2>
+    <h3>جمع دو عدد هم‌علامت</h3>
+    <p>قدر مطلق‌ها را جمع می‌کنیم و علامت مشترک را نگه می‌داریم.</p>
+    <div class="mathline">(−6) + (−4) = −10</div>
+    <div class="mathline">(+6) + (+4) = +10</div>
+    <h3>جمع دو عدد با علامت‌های متفاوت</h3>
+    <p>قدر مطلق کوچک‌تر را از قدر مطلق بزرگ‌تر کم می‌کنیم و علامت عددی را می‌گذاریم که قدر مطلق بزرگ‌تری دارد.</p>
+    <div class="mathline">(−11) + (+7) = −4</div>
+    <div class="note"><b>قاعدهٔ طلایی تفریق:</b> تفریق یک عدد یعنی جمع با قرینهٔ آن عدد. پس <span class="math">a − b = a + (−b)</span>.</div>
+    <div class="example">
+      <span class="label">مثال پیشرفته ۴</span>
+      <p>عبارت زیر را با رعایت ترتیب عملیات حساب کنید:</p>
+      <div class="mathline">−8 − (−5) + (−3) − 6</div>
+      <p><b>گام اول:</b> تفریق عدد منفی را به جمع تبدیل می‌کنیم.</p>
+      <div class="mathline">−8 + 5 − 3 − 6</div>
+      <p><b>گام دوم:</b> از چپ به راست محاسبه می‌کنیم.</p>
+      <div class="mathline">−8 + 5 = −3</div>
+      <div class="mathline">−3 − 3 − 6 = −6 − 6 = −12</div>
+      <p class="answer">پاسخ نهایی: −۱۲</p>
+    </div>
+  </section>
+
+  <section id="multiply">
+    <h2>۴. ضرب و تقسیم عددهای صحیح</h2>
+    <table>
+      <thead><tr><th>علامت عدد اول</th><th>علامت عدد دوم</th><th>علامت حاصل ضرب یا تقسیم</th></tr></thead>
+      <tbody>
+        <tr><td>مثبت</td><td>مثبت</td><td>مثبت</td></tr>
+        <tr><td>منفی</td><td>منفی</td><td>مثبت</td></tr>
+        <tr><td>مثبت</td><td>منفی</td><td>منفی</td></tr>
+        <tr><td>منفی</td><td>مثبت</td><td>منفی</td></tr>
+      </tbody>
+    </table>
+    <div class="note"><b>نکتهٔ مهم:</b> در ضرب یا تقسیم، علامت‌های یکسان حاصل مثبت و علامت‌های متفاوت حاصل منفی می‌دهند. تقسیم بر صفر تعریف نشده است.</div>
+    <div class="example">
+      <span class="label">مثال پیشرفته ۵</span>
+      <div class="mathline">(−3) × (+4) × (−2) = ?</div>
+      <p>دو عامل منفی داریم؛ حاصل ضرب آن‌ها مثبت است.</p>
+      <div class="mathline">(−3) × (+4) = −12</div>
+      <div class="mathline">(−12) × (−2) = +24</div>
+      <p class="answer">پاسخ: ۲۴</p>
+    </div>
+    <div class="example">
+      <span class="label">مثال پیشرفته ۶</span>
+      <div class="mathline">[ (−48) ÷ 6 ] × [ (−15) ÷ (−3) ]</div>
+      <div class="mathline">= (−8) × (+5) = −40</div>
+      <p class="answer">پاسخ: −۴۰</p>
+    </div>
+  </section>
+
+  <section id="advanced">
+    <h2>۵. مسئله‌های ترکیبی و دام‌های رایج</h2>
+    <div class="note"><b>ترتیب انجام عملیات:</b> ابتدا پرانتزها، سپس ضرب و تقسیم، و در پایان جمع و تفریق؛ عملیات هم‌رتبه را از چپ به راست انجام دهید.</div>
+    <div class="example">
+      <span class="label">مثال سطح بالا ۷</span>
+      <p>مقدار عبارت زیر را به دست آورید:</p>
+      <div class="mathline">−3 × [ 4 − (−2) ] + 18 ÷ (−3)</div>
+      <p>ابتدا پرانتز داخلی:</p>
+      <div class="mathline">4 − (−2) = 6</div>
+      <p>سپس ضرب و تقسیم:</p>
+      <div class="mathline">−3 × 6 = −18      18 ÷ (−3) = −6</div>
+      <p>در پایان:</p>
+      <div class="mathline">−18 + (−6) = −24</div>
+      <p class="answer">پاسخ نهایی: −۲۴</p>
+    </div>
+    <div class="example">
+      <span class="label">مثال سطح بالا ۸</span>
+      <p>عدد صحیحی را بیابید که اگر قرینهٔ آن را با <span class="math">−9</span> جمع کنیم، حاصل <span class="math">4</span> شود.</p>
+      <p>عدد مجهول را <span class="math">x</span> می‌گیریم. قرینهٔ آن <span class="math">−x</span> است:</p>
+      <div class="mathline">−x + (−9) = 4</div>
+      <div class="mathline">−x = 13   ⇒   x = −13</div>
+      <p class="answer">پاسخ: −۱۳؛ بررسی: قرینهٔ آن ۱۳ است و ۱۳ + (−۹) = ۴.</p>
+    </div>
+    <div class="example">
+      <span class="label">مثال سطح بالا ۹</span>
+      <p>آسانسوری از طبقهٔ <span class="math">−4</span> شروع می‌کند، ۷ طبقه بالا می‌رود، سپس ۹ طبقه پایین می‌آید و در پایان ۳ طبقه بالا می‌رود. در کدام طبقه می‌ایستد؟</p>
+      <div class="mathline">−4 + 7 − 9 + 3 = 3 − 9 + 3 = −3</div>
+      <p class="answer">پاسخ: طبقهٔ −۳</p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>۶. آزمون سطح خیلی پیشرفته</h2>
+    <p>ابتدا سؤال‌ها را بدون نگاه کردن به پاسخ‌نامه حل کنید. برای هر سؤال، روش حل خود را بنویسید.</p>
+
+    <div class="exercise"><span class="badge">سؤال ۱</span>
+      <p>عبارت زیر را حساب کنید:</p>
+      <div class="mathline">−17 + 9 − (−6) − 12</div>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۲</span>
+      <p>مقدار عبارت را به دست آورید:</p>
+      <div class="mathline">[ (−5) × 4 ] ÷ (−2) − 7</div>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۳</span>
+      <p>جای خالی را با عدد صحیح مناسب پر کنید:</p>
+      <div class="mathline">(−8) + □ = −15</div>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۴</span>
+      <p>اگر <span class="math">a = −4</span> و <span class="math">b = −9</span> باشد، مقدار عبارت زیر را حساب کنید:</p>
+      <div class="mathline">|a| + |b| + (a − b)</div>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۵</span>
+      <p>درستی یا نادرستی گزاره را مشخص کنید و دلیل بیاورید: «اگر دو عدد صحیح هر دو منفی باشند، عددی که قدر مطلق بزرگ‌تری دارد، بزرگ‌تر است.»</p>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۶</span>
+      <p>حاصل عبارت زیر چیست؟</p>
+      <div class="mathline">−2 × { 5 − [ 3 − (−4) ] }</div>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۷</span>
+      <p>حاصل‌ضرب پنج عدد صحیح منفی است. آیا تعداد عامل‌های منفی می‌تواند ۴ باشد؟ توضیح دهید.</p>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۸</span>
+      <p>عددی صحیح بیابید که فاصله‌اش از صفر ۱۲ واحد و از عدد <span class="math">−5</span> برابر ۷ واحد باشد. همهٔ جواب‌های ممکن را بنویسید.</p>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۹</span>
+      <p>دمای یک منطقه از <span class="math">−8°C</span> شروع می‌شود. ابتدا ۱۱ درجه افزایش و سپس ۱۵ درجه کاهش می‌یابد. دمای نهایی چند درجه است؟ تغییر کلی دما چقدر است؟</p>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۱۰</span>
+      <p>بدون محاسبهٔ کامل، فقط با استدلال دربارهٔ علامت، مشخص کنید حاصل عبارت مثبت است یا منفی:</p>
+      <div class="mathline">(−2) × (−3) × (+4) × (−5) × (−1)</div>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۱۱</span>
+      <p>یک عدد صحیح <span class="math">x</span> داریم که <span class="math">|x| = 6</span>. همهٔ مقدارهای ممکن <span class="math">x</span> را بنویسید و حاصل <span class="math">x − 2</span> را برای هر کدام بیابید.</p>
+    </div>
+    <div class="exercise"><span class="badge">سؤال ۱۲ ـ چالشی</span>
+      <p>سه عدد صحیح متوالی داریم که مجموع آن‌ها <span class="math">−12</span> است. آن سه عدد را بیابید.</p>
+    </div>
+  </section>
+
+  <section id="answers">
+    <h2>۷. پاسخ‌نامهٔ تشریحی</h2>
+    <details>
+      <summary>پاسخ سؤال ۱</summary>
+      <div class="mathline">−17 + 9 − (−6) − 12 = −17 + 9 + 6 − 12</div>
+      <div class="mathline">= −8 + 6 − 12 = −2 − 12 = −14</div>
+      <p class="answer">پاسخ: −۱۴</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۲</summary>
+      <div class="mathline">[ (−5) × 4 ] ÷ (−2) − 7 = (−20) ÷ (−2) − 7</div>
+      <div class="mathline">= 10 − 7 = 3</div>
+      <p class="answer">پاسخ: ۳</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۳</summary>
+      <p>عدد مجهول را <span class="math">x</span> می‌نامیم:</p>
+      <div class="mathline">−8 + x = −15</div>
+      <div class="mathline">x = −15 + 8 = −7</div>
+      <p class="answer">پاسخ: −۷</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۴</summary>
+      <div class="mathline">|a| + |b| + (a − b) = 4 + 9 + [−4 − (−9)]</div>
+      <div class="mathline">= 13 + (−4 + 9) = 13 + 5 = 18</div>
+      <p class="answer">پاسخ: ۱۸</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۵</summary>
+      <p class="answer">نادرست است.</p>
+      <p>برای نمونه، <span class="math">|−9| = 9</span> و <span class="math">|−3| = 3</span>، اما <span class="math">−9 &lt; −3</span>. در عددهای منفی، عددی که قدر مطلق کوچک‌تری دارد بزرگ‌تر است.</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۶</summary>
+      <div class="mathline">−2 × {5 − [3 − (−4)]}</div>
+      <div class="mathline">= −2 × {5 − [3 + 4]}</div>
+      <div class="mathline">= −2 × (5 − 7) = −2 × (−2) = 4</div>
+      <p class="answer">پاسخ: ۴</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۷</summary>
+      <p>خیر. حاصل‌ضرب تعداد زوجی عامل منفی مثبت و تعداد فردی عامل منفی منفی است. اگر دقیقاً ۴ عامل منفی داشته باشیم، حاصل‌ضرب آن عامل‌ها مثبت می‌شود؛ پس با فرض منفی بودن حاصل‌ضرب کل، تعداد عامل‌های منفی نمی‌تواند ۴ باشد (با فرض آنکه هیچ عامل صفری وجود ندارد).</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۸</summary>
+      <p>فاصله از صفر برابر ۱۲ است؛ بنابراین عدد می‌تواند <span class="math">12</span> یا <span class="math">−12</span> باشد. فاصلهٔ آن‌ها از <span class="math">−5</span> را بررسی می‌کنیم:</p>
+      <div class="mathline">|12 − (−5)| = 17</div>
+      <div class="mathline">|−12 − (−5)| = |−7| = 7</div>
+      <p class="answer">تنها جواب: −۱۲</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۹</summary>
+      <div class="mathline">−8 + 11 − 15 = 3 − 15 = −12</div>
+      <p>دمای نهایی <span class="math">−12°C</span> است. تغییر کلی برابر <span class="math">−12 − (−8) = −4</span> درجه است؛ یعنی دما در مجموع ۴ درجه کاهش یافته است.</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۱۰</summary>
+      <p>چهار عامل منفی داریم: <span class="math">−2</span>، <span class="math">−3</span>، <span class="math">−5</span> و <span class="math">−1</span>. چون تعداد عامل‌های منفی زوج است و عامل مثبت نیز وجود دارد، حاصل‌ضرب مثبت است.</p>
+      <p class="answer">پاسخ: مثبت</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۱۱</summary>
+      <p>از <span class="math">|x| = 6</span> نتیجه می‌شود <span class="math">x = 6</span> یا <span class="math">x = −6</span>.</p>
+      <div class="mathline">اگر x = 6 باشد: x − 2 = 4</div>
+      <div class="mathline">اگر x = −6 باشد: x − 2 = −8</div>
+      <p class="answer">پاسخ‌ها: x برابر ۶ یا ۶−؛ مقادیر عبارت به‌ترتیب ۴ و ۸− هستند.</p>
+    </details>
+    <details>
+      <summary>پاسخ سؤال ۱۲ ـ چالشی</summary>
+      <p>عدد وسط را <span class="math">n</span> می‌گیریم. سه عدد متوالی عبارت‌اند از <span class="math">n−1</span>، <span class="math">n</span> و <span class="math">n+1</span>.</p>
+      <div class="mathline">(n − 1) + n + (n + 1) = −12</div>
+      <div class="mathline">3n = −12  ⇒  n = −4</div>
+      <p class="answer">سه عدد: −۵، −۴ و −۳</p>
+    </details>
+  </section>
+
+  <section>
+    <h2>۸. جمع‌بندی طلایی</h2>
+    <div class="note">
+      <ul>
+        <li>روی محور، عدد سمت راست بزرگ‌تر است.</li>
+        <li>قدر مطلق، فاصله از صفر است و منفی نمی‌شود.</li>
+        <li>تفریق را می‌توان به جمع قرینه تبدیل کرد.</li>
+        <li>در ضرب و تقسیم، علامت‌های یکسان حاصل مثبت و علامت‌های متفاوت حاصل منفی می‌دهند.</li>
+        <li>در عبارت‌های چندمرحله‌ای، ترتیب عملیات را دقیق رعایت کنید.</li>
+        <li>برای بررسی پاسخ، محاسبه را با جای‌گذاری یا انجام عملیات معکوس کنترل کنید.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="footer">
+    پایان جزوه فصل دوم ریاضی هفتم • نسخهٔ آموزشی سطح خیلی پیشرفته
+    <p class="small">یادآوری: اگر فونت‌های B Nazanin و B Titr روی دستگاه نصب نباشند، مرورگر از فونت جایگزین استفاده می‌کند.</p>
+  </div>
+</main>
+</body>
+</html>
